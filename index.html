@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShieldLink — Tiện ích Lá chắn Phòng chống Lừa đảo Trực tuyến</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icon/32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icon/16.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="soc-grid-bg"></div>
+    <div class="glow glow-top-left"></div>
+    <div class="glow glow-hero-center"></div>
+    <div class="glow glow-mid-right"></div>
+    <div class="glow glow-bottom"></div>
+
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <div class="nav-left">
+          <a href="#trang-chu" class="brand js-go-landing">
+            <img src="icon/48.png" alt="ShieldLink" class="brand-logo-img" />
+            <span>ShieldLink</span>
+          </a>
+
+          <nav class="nav-links">
+            <button type="button" class="nav-link-btn active-screen" id="nav-btn-landing">Trang giới thiệu</button>
+            <a href="#tinh-nang" class="js-landing-anchor">Tính năng</a>
+            <a href="#tru-cot" class="js-landing-anchor">Lớp bảo vệ</a>
+            <a href="#kich-ban" class="js-landing-anchor">Tình huống thực tế</a>
+            <button type="button" class="nav-link-btn" id="nav-btn-try">Trải nghiệm Dùng thử</button>
+          </nav>
+        </div>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-md btn-outline js-open-try" id="header-try-btn">Dùng thử bản Web</button>
+          <button type="button" class="btn btn-md btn-light js-open-install">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="#070B14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="m7 10 5 5 5-5" stroke="#D82D8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M12 15V3" stroke="#D82D8B" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+            <span>Cài đặt Tiện ích</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <div id="view-landing">
+        <section class="hero container">
+          <button type="button" class="announce-pill js-open-try">
+            <span class="pill-tag">Mới</span>
+            <span>Ra mắt Trạm Dùng thử Trực tuyến &amp; Soi Ký tự Giả mạo</span>
+            <span style="color: var(--text-pink);">→</span>
+          </button>
+
+          <h1 class="hero-title">
+            Chặn đứng bẫy lừa đảo
+            <span class="hero-title-gradient">trước khi bạn mất tiền</span>
+          </h1>
+
+          <p class="hero-sub">
+            Nhận diện tức thì trang web giả mạo đồng tự, cổng thanh toán nhái, đường link hoàn tiền ảo, mã QR dán đè và tin nhắn mạo danh ngay trên trình duyệt — cảnh báo sớm trước khi bạn lộ mật khẩu hay chuyển khoản nhầm.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-lg btn-light js-open-install">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="#070B14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="m7 10 5 5 5-5" stroke="#D82D8B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 15V3" stroke="#D82D8B" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <span>Thêm vào Chrome — Miễn phí</span>
+            </button>
+            <button type="button" class="btn btn-lg btn-outline js-open-try">
+              <span>Kiểm tra đường dẫn trực tuyến</span>
+            </button>
+          </div>
+
+          <p class="browser-support">
+            Tương thích với Chrome &nbsp;·&nbsp; Cốc Cốc &nbsp;·&nbsp; Microsoft Edge &nbsp;·&nbsp; Brave
+          </p>
+
+          <div class="topic-line">
+            <span>Phát triển theo chủ đề</span>
+            <span class="topic-chip">CHỐNG LỪA ĐẢO</span>
+            <strong style="color: var(--text-pink);">TechDay '26</strong>
+          </div>
+        </section>
+
+        <section id="tinh-nang" class="showcase-section container">
+          <div class="tab-switcher-wrap">
+            <div class="tab-switcher" role="tablist" aria-label="Các tính năng bảo vệ cốt lõi">
+              <button type="button" class="tab-btn active" data-tab="link">Cảnh báo link giả mạo</button>
+              <button type="button" class="tab-btn" data-tab="qr">Kiểm tra mã QR</button>
+              <button type="button" class="tab-btn" data-tab="fakenews">Nhận diện tin giả</button>
+              <button type="button" class="tab-btn" data-tab="otp">Khóa ô mật khẩu &amp; OTP</button>
+              <button type="button" class="tab-btn" data-tab="lookup">Tra cứu số tài khoản</button>
+              <button type="button" class="tab-btn" data-tab="report">Báo cáo cộng đồng</button>
+            </div>
+          </div>
+
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <div class="window-dots">
+                <span class="dot-r"></span>
+                <span class="dot-y"></span>
+                <span class="dot-g"></span>
+              </div>
+
+              <div id="showcase-url" class="address-pill mono">
+                <span>⚠</span>
+                <span id="showcase-url-text">https://hoantien-donhang-24h.xyz/xac-nhan-the</span>
+              </div>
+
+              <span class="shield-active-pill">
+                <img src="icon/32.png" alt="" />
+                <span>ShieldLink • Đang bảo vệ</span>
+              </span>
+            </div>
+
+            <div class="showcase-grid">
+              <div class="blocked-pane">
+                <div>
+                  <div class="pane-top">
+                    <span id="showcase-badge" class="status-badge badge-danger">ĐÃ CHẶN TRANG GIẢ MẠO HOÀN TIỀN</span>
+                    <span class="mono" style="font-size: 12px; color: var(--text-muted);">Phản hồi: 0.2 giây</span>
+                  </div>
+
+                  <div class="interception-box" style="margin-top: 16px;">
+                    <h3 id="showcase-title" class="interception-title">
+                      Phát hiện trang giả mạo hoàn tiền đơn hàng đánh cắp thẻ &amp; OTP
+                    </h3>
+                    <p id="showcase-desc" class="interception-desc">
+                      Trang web này mạo danh trung tâm hỗ trợ khách hàng thông báo đơn hàng giao lỗi để dụ người dùng nhập số thẻ thanh toán, mật khẩu ngân hàng và mã xác thực. ShieldLink đã tự động khóa toàn bộ ô nhập liệu để bảo vệ tài khoản của bạn.
+                    </p>
+
+                    <div class="locked-fields">
+                      <div class="locked-field mono">
+                        <span>🔒</span>
+                        <span id="showcase-lock-1">Mật khẩu ngân hàng • Đã khóa nhập</span>
+                      </div>
+                      <div class="locked-field mono">
+                        <span>🔒</span>
+                        <span id="showcase-lock-2">Mã OTP giao dịch • Đã chặn gửi đi</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pane-actions">
+                  <button type="button" class="btn btn-md btn-safe js-open-install">Quay lại trang an toàn</button>
+                  <button type="button" class="btn btn-md btn-outline js-open-try" data-preset-url="https://hoantien-donhang-24h.xyz/xac-nhan-the">Phân tích thử đường dẫn này</button>
+                </div>
+              </div>
+
+              <div class="popup-pane">
+                <div class="popup-head">
+                  <span class="popup-label">
+                    <img src="icon/32.png" alt="" />
+                    <span>CỬA SỔ TIỆN ÍCH SHIELDLINK</span>
+                  </span>
+                  <span id="showcase-score" class="status-badge badge-danger">Mức nguy hiểm: 96/100</span>
+                </div>
+
+                <div class="finding-list">
+                  <div class="finding-item">
+                    <span class="finding-num mono" style="color: var(--text-danger);">01</span>
+                    <div>
+                      <div id="f1-title" class="finding-title">Tên miền lạ mới đăng ký 2 ngày</div>
+                      <div id="f1-desc" class="finding-desc">Sử dụng đuôi tên miền giá rẻ, không thuộc bất kỳ sàn thương mại hay đơn vị vận chuyển chính thức nào.</div>
+                    </div>
+                  </div>
+
+                  <div class="finding-item">
+                    <span class="finding-num mono" style="color: var(--text-warning);">02</span>
+                    <div>
+                      <div id="f2-title" class="finding-title">Thúc giục hoàn tiền khẩn cấp</div>
+                      <div id="f2-desc" class="finding-desc">Đồng hồ đếm ngược tự đặt lại thông báo hủy hoàn tiền sau 5 phút để ép người dùng nhập thẻ vội vàng.</div>
+                    </div>
+                  </div>
+
+                  <div class="finding-item">
+                    <span class="finding-num mono" style="color: var(--text-cyan);">03</span>
+                    <div>
+                      <div id="f3-title" class="finding-title">Cảnh báo xác nhận từ cộng đồng</div>
+                      <div id="f3-desc" class="finding-desc">Đã có 42 người dùng báo cáo đường dẫn lừa đảo này trong vòng 60 phút qua.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tru-cot" class="pillars-section">
+          <div class="container">
+            <div>
+              <span class="eyebrow" style="color: var(--text-pink);">BA LỚP LÁ CHẮN CHỦ ĐỘNG</span>
+              <h2 class="section-h2">Bảo vệ bạn ngay tại thời điểm rủi ro xuất hiện</h2>
+              <p class="section-lead">
+                Chủ động nhận diện dấu hiệu bất thường trên mọi trang web bạn ghé thăm mà không làm gián đoạn trải nghiệm lướt web hàng ngày.
+              </p>
+            </div>
+
+            <div class="pillars-grid">
+              <article class="glass-card glass-card-interactive">
+                <div class="pillar-top">
+                  <div class="pillar-icon-box pillar-icon-safe">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                      <path d="m9 12 2 2 4-4" />
+                    </svg>
+                  </div>
+                  <span class="pillar-step mono" style="color: var(--text-safe);">LỚP BẢO VỆ 01</span>
+                </div>
+                <h3 class="card-title">Chặn sớm trước khi nhập liệu</h3>
+                <p class="card-desc">
+                  Kiểm tra tức thì mọi liên kết bạn mở từ tin nhắn, mạng xã hội hay hộp thư và cảnh báo rõ ràng trước khi bạn gõ mật khẩu hoặc thông tin thẻ.
+                </p>
+              </article>
+
+              <article class="glass-card glass-card-interactive">
+                <div class="pillar-top">
+                  <div class="pillar-icon-box pillar-icon-cyan">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                      <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z" fill="currentColor" stroke="none" />
+                    </svg>
+                  </div>
+                  <span class="pillar-step mono" style="color: var(--text-cyan);">LỚP BẢO VỆ 02</span>
+                </div>
+                <h3 class="card-title">Giải mã mã QR ngay trên trang</h3>
+                <p class="card-desc">
+                  Di chuột vào hình ảnh mã QR bất kỳ trên màn hình máy tính để xem trước đường dẫn đích hoặc thông tin người nhận trước khi quét bằng điện thoại.
+                </p>
+              </article>
+
+              <article class="glass-card glass-card-interactive">
+                <div class="pillar-top">
+                  <div class="pillar-icon-box pillar-icon-amber">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                      <path d="M12 9v4" />
+                      <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  </div>
+                  <span class="pillar-step mono" style="color: var(--text-warning);">LỚP BẢO VỆ 03</span>
+                </div>
+                <h3 class="card-title">Nhận diện tin giả &amp; mạo danh</h3>
+                <p class="card-desc">
+                  Cảnh báo các bài đăng giả danh ngân hàng, cơ quan chức năng, mồi nhử việc nhẹ lương cao hoặc thông báo khóa tài khoản thúc giục chuyển tiền.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="tien-ich" class="bento-section container">
+          <div class="center-header">
+            <span class="eyebrow" style="color: var(--text-cyan);">ĐỒNG HÀNH MỌI LÚC LƯỚT WEB</span>
+            <h2 class="section-h2">Gọn nhẹ trên trình duyệt, trực quan trên từng trang web</h2>
+          </div>
+
+          <div class="bento-grid">
+            <article class="glass-card glass-card-interactive">
+              <div class="bento-top">
+                <h3 class="card-title" style="margin-top: 0;">Nhãn tín nhiệm cạnh mọi đường dẫn</h3>
+                <span class="status-badge badge-safe">Tự động</span>
+              </div>
+              <p class="card-desc">
+                Hiển thị huy hiệu Xanh cho trang chính chủ, Vàng cho tên miền mới lạ và Đỏ cho đường dẫn giả mạo ngay trên trang tìm kiếm và mạng xã hội.
+              </p>
+              <div class="bento-preview mono">
+                <div class="preview-row" style="color: var(--text-safe);">
+                  <span>✔ &nbsp;https://dichvucong.gov.vn</span>
+                  <strong>Trang chính chủ</strong>
+                </div>
+                <div class="preview-row" style="color: var(--text-danger);">
+                  <span>✖ &nbsp;https://techcornbank.com</span>
+                  <strong>Giả nét chữ rn→m</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card glass-card-interactive">
+              <div class="bento-top">
+                <h3 class="card-title" style="margin-top: 0;">Khóa bảo vệ ô nhập mật khẩu &amp; OTP</h3>
+                <span class="status-badge badge-pink">Tức thì</span>
+              </div>
+              <p class="card-desc">
+                Khi phát hiện trang không chính thức yêu cầu mật khẩu ngân hàng, mã OTP hoặc tải ảnh giấy tờ tùy thân, tiện ích sẽ khóa ô nhập để tránh thao tác nhầm.
+              </p>
+              <div class="bento-alert-strip">
+                <span>🔒</span>
+                <span>Đã tự động khóa biểu mẫu thu thập mã xác thực trên tên miền lạ</span>
+              </div>
+            </article>
+
+            <article class="glass-card glass-card-interactive">
+              <div class="bento-top">
+                <h3 class="card-title" style="margin-top: 0;">Giải mã trước mã VietQR chuyển khoản</h3>
+                <span class="status-badge badge-cyan">1 chạm</span>
+              </div>
+              <p class="card-desc">
+                Kiểm tra tên ngân hàng thụ hưởng, số tài khoản, người nhận tiền và tính toàn vẹn dữ liệu mã thanh toán trước khi quét chuyển tiền.
+              </p>
+              <div class="bento-preview">
+                <div class="preview-row">
+                  <span class="mono" style="color: var(--text-primary);">🔳 &nbsp;VietQR • STK 0123456789</span>
+                  <span class="status-badge badge-safe">Toàn vẹn dữ liệu ✓</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="glass-card glass-card-interactive">
+              <div class="bento-top">
+                <h3 class="card-title" style="margin-top: 0;">Báo cáo nhanh bảo vệ cộng đồng</h3>
+                <span class="status-badge badge-safe">Cộng đồng</span>
+              </div>
+              <p class="card-desc">
+                Phát hiện trang web đáng ngờ hoặc chiêu trò mạo danh mới? Gửi cảnh báo ngay trên trình duyệt để bảo vệ hàng triệu người dùng khác.
+              </p>
+              <div class="bento-preview">
+                <div class="preview-row">
+                  <span style="color: var(--text-secondary);">👥 &nbsp;Đóng góp cảnh báo trang giả mạo mới</span>
+                  <button type="button" class="js-open-try" style="background:none;border:none;color:var(--text-pink);font-weight:700;cursor:pointer;">Mở màn hình Dùng thử →</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="kich-ban" class="scenarios-section container">
+          <div class="scenarios-head">
+            <div>
+              <span class="eyebrow" style="color: var(--text-pink);">KỊCH BẢN LỪA ĐẢO THỰC TẾ</span>
+              <h2 class="section-h2">Các bẫy trực tuyến phổ biến bị ShieldLink chặn đứng</h2>
+            </div>
+            <span style="font-size: 13px; color: var(--text-muted);">Bấm vào từng tình huống để mở ngay trong Màn hình Dùng thử</span>
+          </div>
+
+          <div class="scenarios-grid">
+            <article class="glass-card glass-card-interactive scenario-card js-scenario-try" data-mode="link" data-input="https://techcornbank.com">
+              <div>
+                <div class="scenario-meta">
+                  <span class="mono">TÌNH HUỐNG 01 • GIẢ ĐỒNG TỰ</span>
+                  <span class="status-badge badge-danger">Đã chặn kịp thời</span>
+                </div>
+                <h3 class="card-title">Giả nét chữ rn→m nhái Ngân hàng</h3>
+                <p class="card-desc">
+                  Ghép hai chữ cái r và n thành rn để đánh lừa mắt nhìn giống hệt chữ m của tên miền ngân hàng thật nhằm đánh cắp mật khẩu và mã OTP.
+                </p>
+              </div>
+              <div class="url-strip mono">techcornbank.com</div>
+            </article>
+
+            <article class="glass-card glass-card-interactive scenario-card js-scenario-try" data-mode="link" data-input="https://vcb-xacthuc-sinh-trac-hoc.top/verify">
+              <div>
+                <div class="scenario-meta">
+                  <span class="mono">TÌNH HUỐNG 02 • NGÂN HÀNG</span>
+                  <span class="status-badge badge-danger">Đã chặn kịp thời</span>
+                </div>
+                <h3 class="card-title">Mạo danh cập nhật Sinh trắc học</h3>
+                <p class="card-desc">
+                  Đe dọa khóa tài khoản trong 24 giờ nhằm thu thập ảnh hai mặt căn cước công dân cùng mật khẩu ngân hàng trực tuyến.
+                </p>
+              </div>
+              <div class="url-strip mono">vcb-xacthuc-sinh-trac-hoc.top/verify</div>
+            </article>
+
+            <article class="glass-card glass-card-interactive scenario-card js-scenario-try" data-mode="qr" data-input="00020101021138540010A00000072701240006970436011001234567890208QRIBFTTA530370454061500005802VN5912CAFE SAI GON63040D4A">
+              <div>
+                <div class="scenario-meta">
+                  <span class="mono">TÌNH HUỐNG 03 • MÃ VIETQR</span>
+                  <span class="status-badge badge-cyan">Giải mã tức thì</span>
+                </div>
+                <h3 class="card-title">Kiểm tra mã QR thanh toán tại quầy</h3>
+                <p class="card-desc">
+                  Đọc trước tên ngân hàng, số tài khoản, người thụ hưởng và kiểm tra mã toàn vẹn để phát hiện mã QR dán đè hoặc dẫn sang trang lạ.
+                </p>
+              </div>
+              <div class="url-strip mono">000201...5912CAFE SAI GON</div>
+            </article>
+          </div>
+        </section>
+
+        <section id="cai-dat" class="cta-section container">
+          <div class="cta-banner">
+            <h2>Trang bị lá chắn ShieldLink cho trình duyệt ngay hôm nay</h2>
+            <p>
+              Cài đặt chỉ trong 5 giây, hoạt động hoàn toàn miễn phí và bảo vệ bạn cùng người thân trước mọi thủ đoạn lừa đảo trực tuyến tinh vi.
+            </p>
+            <div class="hero-cta-row" style="margin-top: 28px;">
+              <button type="button" class="btn btn-lg btn-pink js-open-install">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="m7 10 5 5 5-5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M12 15V3" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+                <span>Thêm vào Chrome miễn phí</span>
+              </button>
+              <button type="button" class="btn btn-lg btn-outline js-open-try">
+                <span>Mở Màn hình Dùng thử ngay</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="view-try" class="hidden-view">
+        <div class="container try-screen-wrap">
+          <div class="try-top-bar">
+            <div class="try-title-group">
+              <img src="icon/48.png" alt="ShieldLink" />
+              <div>
+                <h1>Trạm Dùng thử Trực tuyến ShieldLink</h1>
+                <p style="font-size: 13px; color: var(--text-muted);">Trải nghiệm trực tiếp các tính năng kiểm tra đường dẫn, tin nhắn, mã VietQR và soi ảnh chụp của tiện ích</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline js-go-landing">← Quay về Trang giới thiệu</button>
+          </div>
+
+          <section class="try-control-card">
+            <div class="try-modes-row">
+              <div class="mode-pills" role="tablist" aria-label="Chế độ phân tích của tiện ích">
+                <button type="button" class="mode-pill-btn active" data-try-mode="link">🔗 Kiểm tra Link</button>
+                <button type="button" class="mode-pill-btn" data-try-mode="sms">💬 Tin nhắn SMS</button>
+                <button type="button" class="mode-pill-btn" data-try-mode="qr">🔳 Giải mã VietQR</button>
+                <button type="button" class="mode-pill-btn" data-try-mode="image">🖼 Soi ảnh chụp</button>
+              </div>
+
+              <div class="ext-toggles-bar">
+                <button type="button" class="ext-toggle-chip" data-ext-sw="homograph">● Soi đồng tự: BẬT</button>
+                <button type="button" class="ext-toggle-chip" data-ext-sw="formGuard">● Khóa OTP: BẬT</button>
+                <button type="button" class="brands-trigger-btn" id="btn-toggle-brands">🛡 32 Thương hiệu bảo vệ</button>
+              </div>
+            </div>
+
+            <div id="brands-drawer" class="brands-drawer-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;">
+                <strong style="color: var(--text-primary);">Danh mục thương hiệu Việt Nam &amp; Quốc tế đang bảo vệ tự động (bấm để thử kiểm tra):</strong>
+                <button type="button" id="btn-close-brands" style="background:none;border:none;color:var(--text-muted);cursor:pointer;">Đóng ✕</button>
+              </div>
+              <div id="brands-chip-list" class="brands-chip-list"></div>
+            </div>
+
+            <div id="try-text-box">
+              <form id="try-analyze-form" class="try-input-form">
+                <input
+                  id="try-input"
+                  type="text"
+                  class="try-main-input mono"
+                  value="https://github.com"
+                  placeholder="Dán đường dẫn web cần kiểm tra (ví dụ: https://github.com hoặc https://techcornbank.com)..."
+                />
+                <button type="submit" class="btn btn-lg btn-pink" id="try-submit-btn">Phân tích ngay</button>
+              </form>
+
+              <div class="try-presets-row">
+                <span style="font-size: 12px; color: var(--text-muted);">Thử nhanh:</span>
+                <button type="button" class="try-preset-btn mono" data-p-mode="link" data-p-val="https://github.com">✓ github.com (An toàn)</button>
+                <button type="button" class="try-preset-btn mono" data-p-mode="link" data-p-val="https://dichvucong.gov.vn">✓ dichvucong.gov.vn</button>
+                <button type="button" class="try-preset-btn mono" data-p-mode="link" data-p-val="https://techcornbank.com">⚠ techcornbank.com (Giả rn→m)</button>
+                <button type="button" class="try-preset-btn mono" data-p-mode="link" data-p-val="https://hoantien-donhang-24h.xyz/xac-nhan-the">⚠ hoantien-donhang-24h.xyz</button>
+                <button type="button" class="try-preset-btn" data-p-mode="sms" data-p-val="Tài khoản VCB sắp bị khóa sau 24h, cập nhật sinh trắc học ngay tại https://vcb-xacthuc-sinh-trac-hoc.top/verify">💬 SMS giả khóa tài khoản</button>
+                <button type="button" class="try-preset-btn" data-p-mode="qr" data-p-val="00020101021138540010A00000072701240006970436011001234567890208QRIBFTTA530370454061500005802VN5912CAFE SAI GON63040D4A">🔳 Chuỗi VietQR mẫu</button>
+              </div>
+            </div>
+
+            <div id="try-image-box" class="hidden-view">
+              <label for="try-image-file" id="image-dropzone" class="image-dropzone" style="display: block;">
+                <div style="font-size: 26px; margin-bottom: 6px;">📷</div>
+                <div style="font-size: 14px; font-weight: 700; color: var(--text-primary);">
+                  Kéo thả ảnh vào đây, bấm để chọn tệp hoặc nhấn <span class="mono" style="color: var(--text-pink);">Ctrl + V</span> để dán ảnh
+                </div>
+                <div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px;">
+                  Hỗ trợ ảnh chụp màn hình trang web nghi ngờ, ảnh chụp mã QR thanh toán hoặc tin nhắn lừa đảo
+                </div>
+                <input id="try-image-file" type="file" accept="image/*" style="display: none;" />
+              </label>
+            </div>
+          </section>
+
+          <div class="results-two-col">
+            <div class="results-col-stack">
+              <section class="glass-card" id="panel-ai-result">
+                <div class="result-panel-head">
+                  <div class="panel-head-title">
+                    <span class="panel-head-icon" style="background: rgba(216, 45, 139, 0.16); color: var(--text-pink);">🛡</span>
+                    <span>Kết quả từ AI Chống Lừa Đảo</span>
+                  </div>
+                  <div id="res-xray-domain" class="domain-xray-box mono">github.com</div>
+                </div>
+
+                <div id="res-verdict-banner" class="verdict-banner verdict-safe">Có thể an toàn</div>
+
+                <div class="risk-score-row">
+                  <div class="risk-score-left">
+                    <span>Điểm rủi ro:</span>
+                    <span id="res-risk-pill" class="risk-score-pill badge-safe mono">1/10</span>
+                  </div>
+                  <div id="res-brand-info" style="font-size: 12.5px; font-weight: 700; color: var(--text-safe);"></div>
+                </div>
+
+                <ul id="res-bullets" class="ai-bullet-list"></ul>
+
+                <div id="res-pillars" class="benchmark-bars"></div>
+
+                <div id="res-official-action" style="margin-top: 14px; display: none;">
+                  <a id="res-official-link" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-safe">Mở trang chính thức an toàn ↗</a>
+                </div>
+
+                <div class="ai-panel-foot">
+                  <span id="res-updated-at">Ngày cập nhật: --</span>
+                  <button type="button" id="btn-reanalyze" class="btn btn-sm btn-outline">↻ Phân tích lại</button>
+                </div>
+              </section>
+
+              <section class="glass-card" id="panel-extra-info">
+                <div class="result-panel-head">
+                  <div class="panel-head-title">
+                    <span class="panel-head-icon" style="background: rgba(6, 182, 212, 0.16); color: var(--text-cyan);">📋</span>
+                    <span>Thông tin bổ sung</span>
+                  </div>
+                  <span id="extra-status-pill" class="status-badge badge-cyan">Đang tra cứu...</span>
+                </div>
+
+                <div class="extra-info-table">
+                  <div class="extra-row">
+                    <span class="extra-key">🌐 Địa chỉ IP</span>
+                    <span id="info-ip" class="extra-val mono">--</span>
+                  </div>
+                  <div class="extra-row">
+                    <span class="extra-key">📍 IP có vị trí</span>
+                    <span id="info-location" class="extra-val">--</span>
+                  </div>
+                  <div class="extra-row">
+                    <span class="extra-key">🏢 Nhà cung cấp</span>
+                    <span id="info-asn" class="extra-val">--</span>
+                  </div>
+                  <div class="extra-row">
+                    <span class="extra-key">🏛 Nhà đăng ký</span>
+                    <span id="info-registrar" class="extra-val">--</span>
+                  </div>
+                  <div class="extra-row">
+                    <span class="extra-key">📅 Ngày đăng ký</span>
+                    <span id="info-created" class="extra-val">--</span>
+                  </div>
+                  <div class="extra-row">
+                    <span class="extra-key">⏳ Ngày hết hạn</span>
+                    <span id="info-expires" class="extra-val">--</span>
+                  </div>
+                  <div class="extra-row">
+                    <span class="extra-key">🔄 Cập nhật</span>
+                    <span id="info-updated" class="extra-val">--</span>
+                  </div>
+                  <div class="extra-row">
+                    <span class="extra-key">🖧 Nameservers</span>
+                    <div id="info-nameservers" class="ns-pills-wrap"></div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="results-col-stack">
+              <section class="glass-card" id="panel-screenshot">
+                <div class="result-panel-head">
+                  <div class="panel-head-title">
+                    <span class="panel-head-icon" style="background: rgba(16, 185, 129, 0.16); color: var(--text-safe);">📷</span>
+                    <span>Ảnh chụp màn hình trang web</span>
+                  </div>
+
+                  <div class="vp-toggle-group" role="group" aria-label="Chuyển khung nhìn">
+                    <button type="button" id="vp-desktop-btn" class="vp-toggle-btn active" title="Khung nhìn Máy tính">🖥</button>
+                    <button type="button" id="vp-mobile-btn" class="vp-toggle-btn" title="Khung nhìn Điện thoại">📱</button>
+                  </div>
+                </div>
+
+                <div class="shot-outer">
+                  <div id="shot-window" class="shot-window">
+                    <div class="shot-window-bar">
+                      <div class="window-dots">
+                        <span class="dot-r" style="width:9px;height:9px;"></span>
+                        <span class="dot-y" style="width:9px;height:9px;"></span>
+                        <span class="dot-g" style="width:9px;height:9px;"></span>
+                      </div>
+                      <span id="shot-url-label" class="mono" style="font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">https://github.com</span>
+                    </div>
+
+                    <div class="shot-stage">
+                      <img id="shot-live-img" class="shot-live-img" alt="Ảnh chụp màn hình trang đang kiểm tra" />
+
+                      <div id="shot-veil" class="shot-veil">
+                        <span class="status-badge badge-danger">Đã làm mờ an toàn để bảo vệ thị giác</span>
+                        <p style="font-size: 12.5px; color: var(--text-secondary); max-width: 280px;">
+                          Trang đích có dấu hiệu giả mạo rủi ro cao. Bạn vẫn có thể xem ảnh chụp xem trước nếu cần đối chiếu.
+                        </p>
+                        <button type="button" id="btn-unblur-shot" class="btn btn-sm btn-outline">Xem rõ ảnh chụp</button>
+                      </div>
+
+                      <div id="shot-fallback-card" class="shot-fallback-card">
+                        <span id="shot-fb-badge" class="status-badge badge-cyan" style="align-self: flex-start;">Đang tải ảnh chụp trực tiếp...</span>
+                        <h3 id="shot-fb-title" style="font-size: 17px; font-weight: 800; color: var(--text-primary);">Đang kết nối chụp màn hình trang đích</h3>
+                        <p id="shot-fb-desc" style="font-size: 13px; color: var(--text-muted);">
+                          Hệ thống đang lấy hình ảnh hiển thị thực tế của địa chỉ web để bạn kiểm tra trực quan mà không cần tự truy cập vào trang nghi ngờ.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="glass-card" id="panel-report">
+                <div class="report-card-row">
+                  <div style="display: flex; align-items: center; gap: 11px;">
+                    <span class="panel-head-icon" style="background: rgba(216, 45, 139, 0.16); color: var(--text-pink); width: 36px; height: 36px;">🚩</span>
+                    <div>
+                      <h3 style="font-size: 15px; font-weight: 800; color: var(--text-primary);">Bạn phát hiện điều đáng ngờ?</h3>
+                      <p style="font-size: 12.5px; color: var(--text-muted);">Đóng góp cảnh báo để bảo vệ cộng đồng người dùng</p>
+                    </div>
+                  </div>
+
+                  <button type="button" id="btn-toggle-report" class="btn btn-md btn-safe">Báo cáo</button>
+                </div>
+
+                <form id="report-drawer" class="report-drawer">
+                  <input id="report-target-input" type="text" class="report-field mono" placeholder="Đường dẫn hoặc nội dung đáng ngờ..." required />
+                  <select id="report-category-input" class="report-field">
+                    <option value="impersonation">Giả mạo thương hiệu ngân hàng / dịch vụ công</option>
+                    <option value="refund_scam">Lừa hoàn tiền đơn hàng / mua sắm trực tuyến</option>
+                    <option value="quishing">Mã QR dán đè / chuyển hướng độc hại</option>
+                    <option value="sms_scam">Tin nhắn hù dọa khóa tài khoản / mạo danh</option>
+                    <option value="false_positive">Báo nhầm (trang này thực chất an toàn)</option>
+                  </select>
+                  <textarea id="report-note-input" rows="2" class="report-field" placeholder="Ghi chú thêm dấu hiệu bạn phát hiện (tùy chọn)..."></textarea>
+                  <button type="submit" id="btn-submit-report" class="btn btn-md btn-pink">Gửi báo cáo cảnh báo</button>
+                  <div id="report-status-msg" style="font-size: 12.5px; color: var(--text-safe); display: none;"></div>
+                </form>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div class="footer-brand-col">
+          <a href="#trang-chu" class="brand js-go-landing">
+            <img src="icon/48.png" alt="ShieldLink" style="width: 32px; height: 32px; border-radius: 9px;" />
+            <span>ShieldLink</span>
+          </a>
+          <p>
+            Tiện ích Lá chắn Phòng chống Lừa đảo Trực tuyến. Bảo vệ người dùng trước trang giả mạo đồng tự, mã QR độc hại và tin nhắn mạo danh.
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Sản phẩm</h4>
+            <ul>
+              <li><a href="#tinh-nang" class="js-landing-anchor">Tiện ích trình duyệt</a></li>
+              <li><a href="#dung-thu" class="js-open-try">Màn hình Dùng thử</a></li>
+              <li><a href="#tru-cot" class="js-landing-anchor">Giải mã mã QR</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Tình huống bảo vệ</h4>
+            <ul>
+              <li><a href="#kich-ban" class="js-landing-anchor">Giả mạo đồng tự</a></li>
+              <li><a href="#kich-ban" class="js-landing-anchor">Mạo danh ngân hàng</a></li>
+              <li><a href="#kich-ban" class="js-landing-anchor">Nhận diện tin giả</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Cộng đồng</h4>
+            <ul>
+              <li><a href="#dung-thu" class="js-open-try">Tra cứu tên miền</a></li>
+              <li><a href="#dung-thu" class="js-open-try">Báo cáo trang lạ</a></li>
+              <li><a href="#cai-dat" class="js-landing-anchor">Tải tiện ích miễn phí</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div style="display: flex; align-items: center; gap: 11px;">
+          <img src="icon/48.png" alt="ShieldLink" style="width: 36px; height: 36px; border-radius: 10px;" />
+          <div>
+            <span class="eyebrow" style="color: var(--text-safe);">CÀI ĐẶT MIỄN PHÍ</span>
+            <h3 id="install-modal-title" style="font-size: 19px; font-weight: 800; margin-top: 2px;">Thêm ShieldLink vào trình duyệt của bạn</h3>
+          </div>
+        </div>
+        <button type="button" class="close-btn js-close-install" aria-label="Đóng">✕</button>
+      </div>
+
+      <p style="margin-top: 14px; font-size: 14px; color: var(--text-muted);">
+        Chọn trình duyệt bạn đang sử dụng để kích hoạt lá chắn cảnh báo đường dẫn đồng tự, giải mã mã QR và khóa bảo vệ biểu mẫu nhạy cảm:
+      </p>
+
+      <div style="margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <button type="button" class="btn btn-md btn-outline js-pick-browser" data-browser="Google Chrome">Google Chrome</button>
+        <button type="button" class="btn btn-md btn-outline js-pick-browser" data-browser="Cốc Cốc">Cốc Cốc</button>
+        <button type="button" class="btn btn-md btn-outline js-pick-browser" data-browser="Microsoft Edge">Microsoft Edge</button>
+        <button type="button" class="btn btn-md btn-outline js-pick-browser" data-browser="Brave Browser">Brave Browser</button>
+      </div>
+
+      <div id="install-feedback" style="display: none;" class="install-feedback-box">
+        <span class="status-badge badge-safe">Đã sẵn sàng kích hoạt</span>
+        <p id="install-feedback-text" style="margin-top: 8px; font-size: 13.5px; color: var(--text-secondary);"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
