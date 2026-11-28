@@ -959,6 +959,22 @@ function renderAiResultCard(res) {
   }).join("");
 
   document.getElementById("res-updated-at").textContent = "Ngày cập nhật: " + formatNowVi();
+
+  const upsellBox = document.getElementById("res-ext-upsell");
+  const upsellText = document.getElementById("res-ext-upsell-text");
+  if (upsellBox && upsellText) {
+    upsellBox.classList.toggle("is-urgent", res.riskLevel === "danger" || res.riskLevel === "caution");
+    if (res.riskLevel === "danger") {
+      upsellText.innerHTML =
+        "Trên <strong>Tiện ích ShieldLink · Keri AI thật</strong>, địa chỉ rủi ro cao này sẽ bị <strong>chặn trực tiếp ở lớp mạng MV3</strong>, <strong>Form Guard khóa cứng ô mật khẩu &amp; OTP</strong> trên trang đích, đồng thời <strong>Keri AI Side Panel</strong> đối chiếu thêm OSINT đa nguồn &amp; ML cục bộ (Web Demo chỉ mô phỏng kiểm tra tĩnh).";
+    } else if (res.riskLevel === "caution") {
+      upsellText.innerHTML =
+        "Web Demo mới kiểm tra phần quy tắc rút gọn trên trình duyệt. Khi dùng <strong>Tiện ích ShieldLink · Keri AI</strong>, hệ thống phân tích sâu thêm nội dung trang thật, hành vi biểu mẫu, Security DNS 1.1.1.2 và dữ liệu tình báo cộng đồng.";
+    } else {
+      upsellText.innerHTML =
+        "Bản Web Demo này chỉ mô phỏng kiểm tra thủ công cho nội dung bạn vừa dán. Cài <strong>Tiện ích ShieldLink · Keri AI</strong> để bảo vệ ngầm 0ms trên mọi tab, quét QR khi di chuột trực tiếp và hỏi đáp cùng Keri AI Side Panel.";
+    }
+  }
 }
 
 async function runTryAnalysis() {
@@ -1345,7 +1361,7 @@ function initEvents() {
       state.extSwitches[key] = !state.extSwitches[key];
       const on = state.extSwitches[key];
       chip.classList.toggle("off", !on);
-      const labelBase = key === "homograph" ? "Soi đồng tự" : "Khóa OTP";
+      const labelBase = key === "homograph" ? "Mô phỏng đồng tự" : "Mô phỏng khóa OTP";
       chip.textContent = "● " + labelBase + ": " + (on ? "BẬT" : "TẮT");
       if (state.tryMode !== "image") runTryAnalysis();
     });
