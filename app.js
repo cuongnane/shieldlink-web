@@ -1459,10 +1459,41 @@ function initEvents() {
     document.getElementById("report-note-input").value = "";
   });
 
+  const heroInstallDropdown = document.getElementById("hero-install-dropdown");
+  const heroInstallToggle = document.getElementById("hero-install-toggle");
+  const heroInstallMenu = document.getElementById("hero-install-menu");
+
+  function setHeroInstallOpen(open) {
+    if (!heroInstallDropdown || !heroInstallToggle) return;
+    heroInstallDropdown.classList.toggle("is-open", open);
+    heroInstallToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  if (heroInstallToggle && heroInstallDropdown) {
+    heroInstallToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const nextOpen = !heroInstallDropdown.classList.contains("is-open");
+      setHeroInstallOpen(nextOpen);
+    });
+
+    if (heroInstallMenu) {
+      heroInstallMenu.querySelectorAll("a, button").forEach((el) => {
+        el.addEventListener("click", () => setHeroInstallOpen(false));
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!heroInstallDropdown.contains(e.target)) {
+        setHeroInstallOpen(false);
+      }
+    });
+  }
+
   const installModal = document.getElementById("install-modal");
   document.querySelectorAll(".js-open-install").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
+      setHeroInstallOpen(false);
       installModal.classList.add("open");
     });
   });
@@ -1475,13 +1506,11 @@ function initEvents() {
     if (e.target === installModal) installModal.classList.remove("open");
   });
 
-  document.querySelectorAll(".js-pick-browser").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const fb = document.getElementById("install-feedback");
-      const fbText = document.getElementById("install-feedback-text");
-      fb.style.display = "block";
-      fbText.textContent = "Đã chọn gói tiện ích ShieldLink dành cho " + btn.dataset.browser + ". Tiện ích sẽ tự động bật lá chắn trên thanh công cụ trình duyệt.";
-    });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      setHeroInstallOpen(false);
+      installModal.classList.remove("open");
+    }
   });
 
   if (window.location.hash === "#dung-thu") {
