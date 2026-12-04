@@ -1478,7 +1478,14 @@ function initEvents() {
 
     if (heroInstallMenu) {
       heroInstallMenu.querySelectorAll("a, button").forEach((el) => {
-        el.addEventListener("click", () => setHeroInstallOpen(false));
+        el.addEventListener("click", (e) => {
+          if (el.classList.contains("is-locked") || el.getAttribute("aria-disabled") === "true") {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          setHeroInstallOpen(false);
+        });
       });
     }
 
@@ -1518,4 +1525,79 @@ function initEvents() {
   }
 }
 
+async function initEdgeApprovalGate() {
+  const edgeLinks = Array.from(document.querySelectorAll("[data-edge-store-link]"));
+  if (edgeLinks.length === 0) return;
+
+  edgeLinks.forEach((el) => {
+    el.addEventListener("click", (e) => {
+      if (el.classList.contains("is-locked") || el.getAttribute("aria-disabled") === "true") {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+  });
+
+  try {
+    const cacheBucket = Math.floor(Date.now() / 300000);
+    const res = await fetch(`edge-status.json?b=${cacheBucket}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || typeof data !== "object") return;
+
+    const targetVer = typeof data.targetVersion === "string" && data.targetVersion ? data.targetVersion : "0.3.8";
+    const liveVer = typeof data.liveVersion === "string" && data.liveVersion ? data.liveVersion : "0.2.0";
+
+    if (data.approved === true && typeof data.storeUrl === "string" && data.storeUrl.startsWith("https://")) {
+      edgeLinks.forEach((el) => {
+        const kind = el.getAttribute("data-edge-store-link");
+        el.classList.remove("is-locked");
+        el.setAttribute("aria-disabled", "false");
+        el.removeAttribute("tabindex");
+        el.setAttribute("href", data.storeUrl);
+        el.setAttribute("target", "_blank");
+        el.setAttribute("rel", "noopener noreferrer");
+
+        const tag = el.querySelector("[data-edge-tag]");
+        if (tag) {
+          tag.classList.remove("is-pending");
+          tag.classList.add("is-official");
+          tag.textContent = kind === "dropdown" ? `Chính thức · v${liveVer}` : "Chính thức · 1 chạm";
+        }
+
+        const sub = el.querySelector("[data-edge-sub]");
+        if (sub) {
+          sub.textContent =
+            kind === "dropdown"
+              ? "Cài 1 chạm trên Microsoft Edge"
+              : "Dành cho Microsoft Edge — mở trang Add-on và bấm Nhận / Get.";
+        }
+
+        const arrow = el.querySelector("[data-edge-arrow]");
+        if (arrow) {
+          arrow.textContent = "↗";
+        }
+      });
+    } else if (data.approved === false) {
+      edgeLinks.forEach((el) => {
+        const kind = el.getAttribute("data-edge-store-link");
+        const tag = el.querySelector("[data-edge-tag]");
+        if (tag) {
+          tag.textContent = `Đang chờ duyệt v${targetVer}`;
+        }
+        const sub = el.querySelector("[data-edge-sub]");
+        if (sub) {
+          sub.textContent =
+            kind === "dropdown"
+              ? `Store đang duyệt v${targetVer} (hiện v${liveVer}) · Dùng bản .zip bên dưới`
+              : `Microsoft Edge Store đang duyệt v${targetVer} (hiện v${liveVer}) — tự mở khóa khi duyệt xong.`;
+        }
+      });
+    }
+  } catch {
+    // Keep initial locked HTML state on transient fetch errors
+  }
+}
+
 initEvents();
+void initEdgeApprovalGate();

@@ -123,12 +123,16 @@
                 role="menu"
                 aria-labelledby="hero-install-toggle"
               >
+                <!-- EDGE_DROPDOWN_START -->
                 <a
+                  id="edge-install-dropdown-item"
                   role="menuitem"
-                  class="install-dropdown-item"
-                  href="https://microsoftedge.microsoft.com/addons/detail/ikgbhiolefocefplnmnjiaggkgfmdggb"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  class="install-dropdown-item is-locked"
+                  data-edge-store-link="dropdown"
+                  data-store-url="https://microsoftedge.microsoft.com/addons/detail/ikgbhiolefocefplnmnjiaggkgfmdggb"
+                  href="#edge-pending"
+                  aria-disabled="true"
+                  tabindex="-1"
                 >
                   <span class="install-item-icon is-edge" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -138,11 +142,12 @@
                   <span class="install-item-body">
                     <span class="install-item-title">
                       <span>Edge Add-on</span>
-                      <span class="install-item-tag is-official">Chính thức</span>
+                      <span class="install-item-tag is-pending" data-edge-tag>Đang chờ duyệt v0.3.8</span>
                     </span>
-                    <span class="install-item-sub">Cài 1 chạm trên Microsoft Edge</span>
+                    <span class="install-item-sub" data-edge-sub>Store đang duyệt v0.3.8 (hiện v0.2.0) · Dùng bản .zip bên dưới</span>
                   </span>
                 </a>
+                <!-- EDGE_DROPDOWN_END -->
 
                 <a
                   role="menuitem"
@@ -1313,11 +1318,15 @@
       </p>
 
       <div class="install-option-list">
+        <!-- EDGE_MODAL_START -->
         <a
-          class="install-option-card"
-          href="https://microsoftedge.microsoft.com/addons/detail/ikgbhiolefocefplnmnjiaggkgfmdggb"
-          target="_blank"
-          rel="noopener noreferrer"
+          id="edge-install-modal-card"
+          class="install-option-card is-locked"
+          data-edge-store-link="modal"
+          data-store-url="https://microsoftedge.microsoft.com/addons/detail/ikgbhiolefocefplnmnjiaggkgfmdggb"
+          href="#edge-pending"
+          aria-disabled="true"
+          tabindex="-1"
         >
           <span class="install-item-icon is-edge" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
@@ -1327,12 +1336,13 @@
           <span class="install-option-body">
             <span class="install-item-title">
               <span>Microsoft Edge Add-on</span>
-              <span class="install-item-tag is-official">Chính thức · 1 chạm</span>
+              <span class="install-item-tag is-pending" data-edge-tag>Đang chờ duyệt v0.3.8</span>
             </span>
-            <span class="install-item-sub">Dành cho Microsoft Edge — mở trang Add-on và bấm Nhận / Get.</span>
+            <span class="install-item-sub" data-edge-sub>Microsoft Edge Store đang duyệt v0.3.8 (hiện v0.2.0) — tự mở khóa khi duyệt xong.</span>
           </span>
-          <span class="install-option-arrow" aria-hidden="true">↗</span>
+          <span class="install-option-arrow" data-edge-arrow aria-hidden="true">⏳</span>
         </a>
+        <!-- EDGE_MODAL_END -->
 
         <a
           class="install-option-card"
